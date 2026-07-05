@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aryan.dev"),
+  metadataBase: new URL("https://aryanpatel.web.app"),
   title: {
     default: "Aryan Patel | Business Solutions Partner & Senior Developer",
     template: "%s | Aryan Patel"
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://aryan.dev",
+    url: "https://aryanpatel.web.app",
     title: "Aryan Patel | Business Solutions Partner & Senior Developer",
     description: "Professional Flutter Developer, Full-Stack Engineer, and AI Integration Partner. Engineering digital systems and software architectures designed for high business growth and scalability.",
     siteName: "Aryan Patel Portfolio",

@@ -48,20 +48,25 @@ export function Contact() {
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      const text = `Hi Aryan,
 
-      if (!response.ok) {
-        throw new Error("Failed to send message. Please try again.");
-      }
+My name is ${data.name}${data.company ? ` from ${data.company}` : ""}.
+I would like to discuss a project:
 
-      toast.success("Message received! I'll get back to you within 12 hours.");
+*Budget:* ${data.budget}
+*Timeline:* ${data.timeline}
+*Brief:* ${data.brief}
+
+You can contact me back at: ${data.email}`;
+
+      const encodedText = encodeURIComponent(text);
+      const whatsappUrl = `https://wa.me/917203001832?text=${encodedText}`;
+
+      window.open(whatsappUrl, "_blank");
+      toast.success("Redirecting to WhatsApp to send your project details!");
       reset();
     } catch (error: any) {
-      toast.error(error.message || "Something went wrong. Please email directly.");
+      toast.error("Something went wrong. Please try contacting via WhatsApp directly.");
     } finally {
       setIsSubmitting(false);
     }
