@@ -1,60 +1,37 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
-import { Toaster } from "sonner";
+import { site } from "@/config/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${site.name} — ${site.role}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aryanpatel.web.app"),
-  title: {
-    default: "Aryan Patel | Business Solutions Partner & Senior Developer",
-    template: "%s | Aryan Patel"
-  },
-  description: "Professional Flutter Developer, Full-Stack Engineer, and AI Integration Partner. Engineering digital systems and software architectures designed for high business growth and scalability.",
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
   keywords: [
-    "Aryan Patel Portfolio",
-    "Flutter Developer",
-    "Full-Stack Engineer",
-    "AI Architect",
-    "Business Solutions Partner",
-    "iOS Developer",
-    "Android Developer",
-    "Next.js Specialist"
+    "Aryan Savaliya",
+    "Aryan Savaliya Portfolio",
+    "Aryan Savaliya Developer",
+    "Aryan Savaliya Surat",
+    "Mobile App Developer Surat",
+    "Flutter Developer India",
+    "Custom Software Developer",
+    "Android and iOS Developer",
+    "Next.js Developer",
+    "Custom ERP Software",
+    "SaaS Developer",
+    "Freelance Software Developer India",
   ],
-  authors: [{ name: "Aryan Patel" }],
-  creator: "Aryan Patel",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://aryanpatel.web.app",
-    title: "Aryan Patel | Business Solutions Partner & Senior Developer",
-    description: "Professional Flutter Developer, Full-Stack Engineer, and AI Integration Partner. Engineering digital systems and software architectures designed for high business growth and scalability.",
-    siteName: "Aryan Patel Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Aryan Patel Portfolio Cover",
-      }
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Aryan Patel | Business Solutions Partner & Senior Developer",
-    description: "Professional Flutter Developer, Full-Stack Engineer, and AI Integration Partner. Engineering digital systems and software architectures designed for high business growth and scalability.",
-    images: ["/og-image.png"],
+  alternates: { canonical: "/" },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/icon.svg"],
   },
   robots: {
     index: true,
@@ -67,6 +44,21 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    title,
+    description: site.description,
+    siteName: `${site.name} Portfolio`,
+    images: [{ url: "/portfolio-cover.png", width: 1200, height: 630, alt: `${site.name} portfolio` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
+    images: ["/portfolio-cover.png"],
+  },
 };
 
 export default function RootLayout({
@@ -75,20 +67,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-200">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body id="top" className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-200">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
+          >
+            Skip to main content
+          </a>
           {children}
-          <Toaster position="bottom-right" theme="system" closeButton richColors />
         </ThemeProvider>
       </body>
     </html>

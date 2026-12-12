@@ -8,11 +8,7 @@ interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Container({ className, clean = false, ...props }: ContainerProps) {
   return (
     <div
-      className={cn(
-        "w-full mx-auto px-6 sm:px-8 lg:px-12",
-        !clean && "max-w-7xl",
-        className
-      )}
+      className={cn("w-full mx-auto px-6 sm:px-8 lg:px-12", !clean && "max-w-7xl", className)}
       {...props}
     />
   );

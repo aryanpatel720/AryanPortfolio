@@ -19,10 +19,7 @@ export function useScrollSpy(ids: string[], offset = 120) {
         }
       }
 
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 20
-      ) {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
         currentActiveId = ids[ids.length - 1];
       }
 
@@ -30,9 +27,7 @@ export function useScrollSpy(ids: string[], offset = 120) {
         currentActiveId = ids[0];
       }
 
-      setActiveId((prev) =>
-        currentActiveId && currentActiveId !== prev ? currentActiveId : prev
-      );
+      setActiveId((prev) => (currentActiveId && currentActiveId !== prev ? currentActiveId : prev));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

@@ -1,26 +1,30 @@
-"use client";
-
 import React from "react";
 import { Container } from "@/components/shared/container";
 import { SectionHeader } from "@/components/shared/section-header";
+import { Reveal } from "@/components/shared/reveal";
 import { Accordion } from "@/components/ui/accordion";
-import { faqContent } from "@/content";
+import { faq } from "@/content/profile";
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-20 md:py-28 section-bg-muted relative overflow-hidden transition-colors duration-200">
+    <section
+      id="faq"
+      className="py-20 md:py-28 section-bg-muted relative overflow-hidden transition-colors duration-200"
+    >
       <Container>
-        {/* Section Header */}
-        <SectionHeader
-          badge="FAQ"
-          title="Frequently Asked Inquiries"
-          description="Clarifying terms, expectations, and standard working operational parameters for startup founders and business leaders."
-        />
+        <Reveal>
+          <SectionHeader
+            badge="FAQ"
+            title="Frequently Asked Questions"
+            description="Quick answers on collaboration, store publishing, platforms, and getting started."
+          />
+        </Reveal>
 
-        {/* FAQ Accordion list */}
-        <div className="max-w-3xl mx-auto mt-12 bg-card border border-border/80 rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm">
-          <Accordion items={faqContent} />
-        </div>
+        <Reveal delay={80}>
+          <div className="max-w-3xl mx-auto mt-10 bg-card/85 backdrop-blur-xs border border-border/80 rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm">
+            <Accordion items={faq} />
+          </div>
+        </Reveal>
       </Container>
     </section>
   );

@@ -1,16 +1,13 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { site } from "@/config/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://aryanpatel.web.app";
-
+  const lastModified = new Date();
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: new URL("/", site.url).href, lastModified, changeFrequency: "weekly", priority: 1.0 },
+    { url: new URL("/resume", site.url).href, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: new URL(site.resume, site.url).href, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

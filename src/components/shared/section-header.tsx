@@ -34,8 +34,15 @@ export function SectionHeader({
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-tight">
         {title}
       </h2>
+      <div
+        className={cn(
+          "mt-4 h-0.5 w-16 rounded-full bg-gradient-to-r from-primary via-teal-400 to-transparent",
+          align === "center" && "mx-auto"
+        )}
+        aria-hidden="true"
+      />
       {description && (
-        <p className="mt-4 text-base sm:text-lg text-muted-foreground/80 leading-relaxed max-w-2ch">
+        <p className="mt-4 text-base sm:text-lg text-muted-foreground/80 leading-relaxed max-w-2xl">
           {description}
         </p>
       )}

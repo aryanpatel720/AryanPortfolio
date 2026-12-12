@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aryan Savaliya · Developer portfolio
 
-## Getting Started
+A Next.js App Router portfolio for Aryan Savaliya. The site includes an application catalog, career timeline, toolkit, HTML and PDF résumé, and a project brief that opens a prefilled WhatsApp message.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 24 LTS and npm with the checked-in lockfile.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. For a production preview, build the site and serve `out/` with clean URLs enabled so `/resume` resolves to `resume.html`. The Firebase Hosting emulator supports the checked-in Hosting configuration.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Browser smoke checks should cover theme persistence, reduced motion, keyboard navigation, combined catalog filters, project brief handoff, résumé download, and horizontal overflow across phone, tablet, desktop and ultrawide viewports.
 
-## Learn More
+## Content and design
 
-To learn more about Next.js, take a look at the following resources:
+- `src/config/site.ts` contains the public identity, navigation, canonical origin, contact links and PDF path.
+- `src/content/profile.ts` contains employment, education, skills, domains, services and process. The résumé route uses the same professional content.
+- `src/content/portfolio.ts` contains the application inventory and verified store links. App icons in `public/apps/` are optimized local WebP files sourced from Aryan’s supplied logo folder or the linked Google Play listings. The catalog also carries project details, public web URLs and case studies.
+- `src/app/globals.css` contains the `version-01` dark/light Tailwind theme tokens (`#030303` / `#fafafa` + `#0d9488` teal), `Geist` and `Geist Mono` typography, utility animations and reduced-motion rules. `src/components/layout/background-effects.tsx` renders the interactive starfield canvas, cursor spotlight and drifting teal orbs; `src/components/layout/scroll-progress.tsx` tracks scroll position; `src/components/shared/reveal.tsx` handles section entrance reveals.
+- `docs/` contains the supplied professional context, implementation plan and link verification decisions. Keep the public inventory aligned with the latest confirmed information.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Update the PDF
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open `/resume` from a local build and print to PDF using Chromium with A4 paper, CSS print margins, and browser headers and footers disabled. Replace `public/aryan-savaliya-resume.pdf`, rebuild the static export and check that the PDF is one page with selectable text and working hyperlinks. The HTML résumé is the editable source.
 
-## Deploy on Vercel
+## Hosting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site uses Next.js static export. `firebase.json` serves `out/` and enables clean URLs. `.firebaserc` retains the existing project alias `aryanpatel`. Verify the exact Firebase project and Hosting site serving `aryansavaliya.web.app` before running any deployment. Deployment requires Aryan’s approval.

@@ -1,188 +1,166 @@
-import type { Project } from "@/types";
+export const appCategories = [
+  "AI", "Business", "Food & commerce", "Health & fitness", "Media", "Mobility", "Social & communication", "Utilities", "Sports", "Other",
+] as const;
 
-export const portfolioContent: Project[] = [
+type Category = typeof appCategories[number];
+
+type Listing = {
+  name: string;
+  category: Category;
+  android?: string;
+  ios?: string;
+  knownAs?: string;
+  icon?: string;
+  summary?: string;
+  features?: readonly string[];
+  website?: string;
+  admin?: string;
+  caseStudy?: string;
+  note?: string;
+};
+
+const appleStore = "https://apps.apple.com/in/app/";
+const hawksynListing = {
+  name: "Hawksyn",
+  category: "AI",
+  android: "com.hyumeans.hawksyn",
+  ios: appleStore + "hawksyn/id6820415968",
+  summary: "Career intelligence for CV analysis, interview preparation and document generation.",
+  website: "https://hawksyn.com/",
+} satisfies Listing;
+const playStore = "https://play.google.com/store/apps/details?id=";
+
+const inventory: readonly Listing[] = [
   {
-    id: "beemxyz",
-    title: "Beemz — Taxi & Ride Booking App",
-    category: "Mobile / Flutter",
-    problem:
-      "Passengers and taxi service providers needed an efficient, real-time platform for booking, scheduling, and tracking rides securely.",
-    solution:
-      "Engineered a cross-platform mobile application in Flutter featuring Google Maps, Polyline routing for tracking, and payment integrations.",
-    result:
-      "Launched on both Android and iOS, enabling seamless ride scheduling and real-time navigation for drivers and passengers.",
-    technologies: ["Flutter", "Dart", "Google Maps", "Polyline", "Firebase"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.beemxyz",
-    appStoreLink: "https://apps.apple.com/us/app/beemz/id1609866877",
-    status: "Live on Store",
-    featured: true,
+    name: "NaturalOilMill",
+    knownAs: "Natural Oil Mill ERP",
+    category: "Business",
+    icon: "natural-oil-mill",
+    summary: "An ERP for an oil mill, with stock, sales and agent management across mobile and web.",
+    features: [
+      "Manage factory inventory, stock movements and sales.",
+      "Give agents their own dashboard to manage their work.",
+      "Provide admin dashboards in both the mobile app and web app, with access for multiple users and administrators.",
+    ],
+    website: "https://naturaloilmill.web.app/web",
+    admin: "https://naturaloilmill.web.app/",
   },
   {
-    id: "valveye",
-    title: "ValvEye — Water Valve Management",
-    category: "Mobile / Flutter",
-    problem:
-      "Monitoring and managing large industrial water flow valves manually was inefficient, time-consuming, and prone to oversight.",
-    solution:
-      "Developed a robust Flutter application integrated with IoT sensors to track water valve status, flow levels, and issue alerts in real time.",
-    result:
-      "Greatly simplified valve inspection workflows and prevented failures through automated remote notifications and data logging.",
-    technologies: ["Flutter", "Dart", "IoT Integration", "Real-Time Databases"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.valve.eye.valveye",
-    appStoreLink: "https://apps.apple.com/us/app/valveye-app/id6755808491",
-    status: "Live on Store",
-    featured: true,
+    name: "KaryaSetu",
+    category: "Business",
+    icon: "karyasetu",
+    summary: "Inventory, dispatch and machine operations for an embroidery and loom factory.",
+    features: [
+      "Record stock additions, removals and parcel dispatches.",
+      "Manage embroidery machines, looms and other equipment and track machine tasks.",
+      "Give multiple staff members access to the same operations system.",
+    ],
   },
   {
-    id: "dramawibe",
-    title: "DramaWibe — Short Video & Store Box",
-    category: "Mobile / Flutter",
-    problem:
-      "Users needed a central mobile app to watch short dramas, buy box office tickets, and purchase related digital media.",
-    solution:
-      "Developed a Flutter entertainment application with custom video players, ticket-booking features, and payment gateways.",
-    result:
-      "Provided users a fast, high-definition streaming experience with integrated retail store elements.",
-    technologies: ["Flutter", "Dart", "Video Player", "Stripe API", "Node.js"],
-    status: "Completed Project",
-    featured: true,
+    name: "CricRoyale",
+    knownAs: "CricRoyal Cric Royal",
+    category: "Sports",
+    summary: "A cricket scoring and tournament management app for local matches.",
+    features: [
+      "Score matches ball by ball and follow live scorecards.",
+      "Organize tournaments, fixtures, registrations and points tables.",
+      "Follow live streams and track player performance across matches.",
+    ],
+    caseStudy: "https://mavanisolution.com/case-studies/cricroyale-cricket-scoring-and-tournament-management-app-case-study",
   },
   {
-    id: "flirza",
-    title: "Flirza — Modern Dating App",
-    category: "Mobile / Flutter",
-    problem:
-      "Dating platforms often suffer from slow matchmaking, spam profiles, and unintuitive swipe interactions.",
-    solution:
-      "Built a modern matchmaking app in Flutter with quick swiping, geolocation filters, and real-time private chat integration.",
-    result:
-      "Created an engaging dating experience with verified profile matching and fluid user interfaces.",
-    technologies: ["Flutter", "Dart", "Node.js", "Firebase", "Google Maps API"],
-    status: "Completed Project",
-    featured: true,
+    name: "Artha GST Calculator",
+    category: "Utilities",
+    icon: "artha-gst-calculator",
+    summary: "A login-free GST calculator with shortcuts for repeated calculations.",
+    features: ["Calculate GST quickly.", "Use supplementary calculators and shortcut keys for common tasks."],
   },
   {
-    id: "indianchat",
-    title: "Indian Chat — Live Chat & Social Dating",
-    category: "Mobile / Flutter",
-    problem:
-      "Users needed a secure and localized social platform for real-time video, voice, and text chatting to make meaningful connections.",
-    solution:
-      "Created a Flutter-based chat app featuring real-time messaging, secure match algorithms, and interactive social profiles.",
-    result:
-      "Acquired a strong user base with high daily active usage and seamless regional matching.",
-    technologies: ["Flutter", "Dart", "Firebase", "Real-Time Messaging"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.deccanappz.livechat.indianchat",
-    status: "Live on Play Store",
-    featured: false,
+    name: "MoneyMap",
+    category: "Utilities",
+    icon: "moneymap",
+    summary: "Personal expense tracking across wallets, bank accounts and app balances.",
+    features: [
+      "Track expenses and money returned across multiple accounts.",
+      "Record balances for offline and online wallets, bank accounts and other apps.",
+      "Back up tracking data.",
+    ],
   },
   {
-    id: "prameo",
-    title: "Prameo — Calling & Messaging App",
-    category: "Mobile / Flutter",
-    problem:
-      "Users required a stable, low-latency mobile calling app with secondary communication features such as messaging and file sharing.",
-    solution:
-      "Built a custom VoIP calling and text messaging app in Flutter, optimized for low bandwidth networks.",
-    result:
-      "Delivered crystal-clear voice calls and highly responsive text messaging, achieving excellent user retention.",
-    technologies: ["Flutter", "Dart", "VoIP", "WebRTC", "Firebase"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.call.prameo",
-    status: "Live on Play Store",
-    featured: false,
+    name: "SnehMilan",
+    category: "Business",
+    icon: "snehmilan",
+    summary: "A shared system for coordinating in-person gifts and student applications.",
+    features: [
+      "Keep recipient lists and in-person gift handoffs updated as multiple people work.",
+      "Capture student applications through a form and review them in the app.",
+      "Use Gemini to read student results and add entries to the application list.",
+    ],
+    note: "Gift API integration is pending.",
   },
   {
-    id: "bharatchat",
-    title: "BharatChat — Social Networking",
-    category: "Mobile / Flutter",
-    problem:
-      "A demand existed for a modern, secure social and messaging platform specifically designed for localized Indian communities.",
-    solution:
-      "Designed and built a Flutter social chat application with multi-language support, real-time messaging, and media sharing.",
-    result:
-      "Provided a localized social space, ensuring user privacy and rapid real-time messaging performance.",
-    technologies: ["Flutter", "Dart", "Node.js", "MongoDB", "Socket.io"],
-    status: "Completed Project",
-    featured: false,
+    name: "My Notes",
+    knownAs: "Notes",
+    category: "Utilities",
+    icon: "my-notes",
+    summary: "Personal notes with sketches, reminders and sharing.",
+    features: ["Pin or hide notes.", "Add sketches and organize reminders on a calendar.", "Share notes when needed."],
   },
   {
-    id: "espera",
-    title: "Espera — Voice & Chat Messaging",
-    category: "Mobile / Flutter",
-    problem:
-      "Users required an immersive and secure voice-first social chat experience with seamless group conversations.",
-    solution:
-      "Implemented a Flutter messaging app utilizing high-quality audio streaming, group channels, and real-time chatting.",
-    result:
-      "Users experienced clear voice communication and low latency messaging in group settings.",
-    technologies: ["Flutter", "Dart", "Firebase", "Agora SDK", "State Management"],
-    status: "Completed Project",
-    featured: false,
+    name: "TrendyCart",
+    category: "Food & commerce",
+    summary: "An e-commerce app for selling clothing and managing apparel sales.",
   },
-  {
-    id: "eurosales",
-    title: "Euro Sales App",
-    category: "Mobile / Flutter",
-    problem:
-      "Sales teams needed a mobile tool to manage leads, orders, and client data on the go without relying on desktop software.",
-    solution:
-      "Built a Flutter sales management application with offline capabilities and real-time data sync for field sales teams.",
-    result:
-      "Reduced paperwork and faster order processing, resulting in a measurable increase in sales pipeline velocity.",
-    technologies: ["Flutter", "Dart", "REST APIs", "Firebase"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.euro.sales.app",
-    status: "Live on Play Store",
-    featured: false,
-  },
-  {
-    id: "foodtango",
-    title: "FoodTango",
-    category: "Mobile / Flutter",
-    problem:
-      "Restaurants and food businesses needed a mobile ordering and delivery platform to reach customers directly without third-party commissions.",
-    solution:
-      "Built a Flutter food ordering app with menu management, real-time order tracking, and payment integration.",
-    result:
-      "Increased restaurant direct order volume and saved on commission fees while boosting customer loyalty.",
-    technologies: ["Flutter", "Dart", "Firebase", "Payment Gateway"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.foodtango.app",
-    status: "Live on Play Store",
-    featured: false,
-  },
-  {
-    id: "freegi",
-    title: "Freegi",
-    category: "Mobile / Flutter",
-    problem:
-      "Users needed access to free services and digital resources through a simple, well-designed mobile interface.",
-    solution:
-      "Developed a Flutter application providing access to curated free services with a smooth, user-friendly experience.",
-    result:
-      "Created a simple portal that achieved thousands of downloads and streamlined resource access.",
-    technologies: ["Flutter", "Dart", "REST APIs"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.user.freegi",
-    status: "Live on Play Store",
-    featured: false,
-  },
-  {
-    id: "foodsage",
-    title: "FoodSage",
-    category: "Mobile / Flutter",
-    problem:
-      "Restaurants needed smart tools to reduce food waste, manage inventory, and make data-driven decisions about their menus.",
-    solution:
-      "Developed a Flutter application with inventory tracking, waste monitoring, and AI-driven menu recommendations.",
-    result:
-      "Helped test restaurants cut down food waste by optimizing inventory and aligning preparation with predictive data.",
-    technologies: ["Flutter", "Dart", "Firebase", "AI Integration"],
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.foodsage",
-    status: "Live on Play Store",
-    featured: false,
-  },
+  hawksynListing,
+  { name: "beemz", category: "Mobility", android: "com.beemxyz", ios: "https://apps.apple.com/us/app/beemz/id1609866877", knownAs: "Beemr" },
+  { name: "ValvEye App", category: "Utilities", android: "com.valve.eye.valveye", ios: "https://apps.apple.com/us/app/valveye-app/id6755808491" },
+  { name: "Flirza Live", category: "Social & communication", android: "com.codestorehub.flirza.live.android" },
+  { name: "Prameo", category: "Social & communication", android: "com.call.prameo" },
+  { name: "Indian Desi Audio & Video Chat", category: "Social & communication", android: "com.deccanappz.livechat.indianchat" },
+  { name: "Food Tango", category: "Food & commerce", android: "com.foodtango.app", knownAs: "FoodTango FoodTengo" },
+  { name: "Freegi", category: "Food & commerce", android: "com.user.freegi", ios: appleStore + "freegi-user/id6755676435", knownAs: "Freegi User", summary: "The customer app for browsing groceries and placing delivery orders." },
+  { name: "Euro Savance", category: "Business", android: "com.euro.sales.app", knownAs: "Euro Sales" },
+  { name: "Foodsage", category: "Health & fitness", android: "com.foodsage", ios: appleStore + "foodsage-allergy-autoimmune/id6758288940" },
+  { name: "Gallery: Photo Viewer & Album", category: "Media", android: "com.codestorehub.ai.photo.gallery", knownAs: "Gallery AI" },
+  { name: "CAR247", category: "Mobility", android: "com.car247.user", ios: appleStore + "car247/id6773029576", knownAs: "Car247 User" },
+  { name: "Car247 Expert", category: "Mobility", android: "com.car247.expert" },
+  { name: "Popup Audio", category: "Media", android: "com.popupaudio", ios: appleStore + "popup-audio/id1601759961" },
+  { name: "TRIQ OEM", category: "Business", android: "com.triqinnovationsManufacturer.app" },
+  { name: "Triq Processor", category: "Business", android: "com.triqinnovations.processor" },
+  { name: "Triq Employee", category: "Business", android: "com.tirqinvoationempolyee.app", knownAs: "Triq Empolyee" },
+  { name: "Belzy", category: "Social & communication", android: "com.app.belzy" },
+  { name: "Via Veda Partner", category: "Utilities", android: "com.viaveda.astrologer", ios: appleStore + "via-veda-partner/id6744160238", knownAs: "ViaVeda Astrologer" },
+  { name: "Via Veda", category: "Utilities", android: "com.viaveda.customer", ios: appleStore + "via-veda/id6744160349", knownAs: "ViaVeda Customer" },
+  { name: "PT Mate Member", category: "Health & fitness", android: "net.ptmate.ptmate_client", knownAs: "PtMate" },
+  { name: "Hydrosense AI", category: "AI", android: "app.com.hydrosense", ios: appleStore + "hydrosenseai/id6759246981", knownAs: "HydrosenseAI" },
+  { name: "Biolityq", category: "Other", android: "com.app.hydrosens", ios: appleStore + "biolityq/id6743143246", knownAs: "Hydrosense second app" },
+  { name: "Oye Talk", category: "Social & communication", android: "com.app.oyetalk", knownAs: "OyeTalk", summary: "A consumer communication app for connecting with other users." },
+  { name: "DetoxPathy", category: "Health & fitness", android: "com.Detox45healthcare.DetoxPathy", ios: appleStore + "detoxpathy/id6771672169", knownAs: "FatEndFit" },
+  { name: "Bharath Chat", knownAs: "BharathChat", category: "Social & communication", android: "com.chat.bharath", summary: "A social app for live chat, video calls and real-time messaging." },
+  { name: "Espera", category: "Other" },
+  { name: "OyeTalk Host", knownAs: "OyeTalkHost", category: "Social & communication", summary: "The host-facing companion app for Oye Talk." },
+  { name: "Prameo Host", knownAs: "PrameoHost Ladyline", category: "Social & communication", android: "com.call.prameohost", summary: "A host app for chats and video calls, listed as Ladyline on Google Play." },
+  { name: "GRAFT", category: "Other" },
+  { name: "Dramavibe", category: "Other" },
+  { name: "Freegi Driver", category: "Food & commerce", android: "com.driver.freegi_partner", ios: appleStore + "freegi-partner/id6755764782", knownAs: "Freegi Partner", summary: "The delivery partner app for handling Freegi grocery orders." },
 ];
 
-export const portfolioIntro = {
-  heading: "A Look at What I've Built",
-  subheading:
-    "Here's a selection from more than 40 mobile applications and 50 web platforms delivered across business management, AI tools, healthcare, productivity, and e-commerce.",
-};
+export const applications = inventory.map((app) => ({
+  ...app,
+  icon: app.icon || app.android ? `/apps/${app.icon ?? app.android}.webp` : undefined,
+  googlePlay: app.android ? playStore + app.android : undefined,
+}));
+
+export const hawksyn = {
+  name: hawksynListing.name,
+  googlePlay: playStore + hawksynListing.android,
+  ios: hawksynListing.ios,
+  website: hawksynListing.website,
+  screenshots: [
+    { src: "/apps/hawksyn-preview-1.webp", alt: "Hawksyn app home screen with profile analysis and Skill Clocks" },
+    { src: "/apps/hawksyn-preview-2.webp", alt: "Hawksyn Skill Clocks screen with four career assessments" },
+  ],
+  description: "An AI-powered career intelligence platform for CV analysis, career planning, interview preparation and document generation.",
+  contribution: "I developed Flutter features, contributed Node.js and Express REST endpoints, and integrated OpenAI, Claude and Gemini APIs alongside PDF features, payments and push notifications.",
+  stack: ["Flutter", "Node.js", "Express", "OpenAI", "Claude", "Gemini", "Firebase"],
+} as const;

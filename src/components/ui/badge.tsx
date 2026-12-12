@@ -6,8 +6,13 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export function Badge({ className, variant = "default", ...props }: BadgeProps) {
-  const baseStyles =
-    "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium tracking-wide transition-all duration-200 border";
+  const hasPadding = className ? /\b(p|px|py)-/.test(className) : false;
+  const hasRadius = className ? /\brounded-/.test(className) : false;
+  const baseStyles = cn(
+    "inline-flex items-center text-xs font-medium tracking-wide transition-all duration-200 border",
+    !hasPadding && "px-3 py-1",
+    !hasRadius && "rounded-full"
+  );
 
   const variants = {
     default: "bg-primary/10 text-primary border-primary/20 dark:bg-primary/15",

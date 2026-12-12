@@ -1,0 +1,13 @@
+# Application listing verification
+
+The 25 Android URLs supplied in the context pack resolved to Google Play listings in the India storefront on December 12, 2026. The two existing Apple App Store links for beemz and ValvEye also resolved. Availability may vary by region. Listing verification establishes the public listing identity. Aryan’s contributed work is based on the supplied professional context.
+
+- Public names use the verified listing where helpful, including beemz, Euro Savance, Gallery: Photo Viewer & Album, PT Mate Member and Via Veda Partner. User-supplied alternatives remain searchable.
+- `com.app.hydrosens` resolves to [Biolityq](https://play.google.com/store/apps/details?id=com.app.hydrosens). The catalog has one entry for this package.
+- `com.deccanappz.livechat.indianchat` is [Indian Desi Audio & Video Chat](https://play.google.com/store/apps/details?id=com.deccanappz.livechat.indianchat). Aryan supplied a separate [Bharath Chat listing](https://play.google.com/store/apps/details?id=com.chat.bharath), verified under `com.chat.bharath`.
+- The supplied [Prameo Host package](https://play.google.com/store/apps/details?id=com.call.prameohost) is currently listed as Ladyline. The catalog supports both names. [Oye Talk](https://play.google.com/store/apps/details?id=com.app.oyetalk) has a public Android listing. OyeTalk Host remains a separate catalog entry without a verified store link.
+- The [Freegi Driver listing](https://play.google.com/store/apps/details?id=com.driver.freegi_partner) identifies the app as Freegi’s delivery partner app. Its developer and support contact match the [Freegi consumer listing](https://play.google.com/store/apps/details?id=com.user.freegi). The iOS titles are Freegi Partner and Freegi-User, respectively.
+- All 11 newly supplied India App Store URLs resolved on December 12, 2026. They cover Hawksyn, Popup Audio, Freegi-User, Freegi Partner, Foodsage, CAR247, Via Veda, Via Veda Partner, HydrosenseAI, Biolityq and Detoxpathy.
+- Both NaturalOilMill URLs resolved. The [public website](https://naturaloilmill.web.app/web) and [admin portal](https://naturaloilmill.web.app/) have separate links.
+- [Mavani Solution’s case study](https://mavanisolution.com/case-studies/cricroyale-cricket-scoring-and-tournament-management-app-case-study) uses the name CricRoyale and describes live scoring, fixtures, tournament management, player profiles and streaming.
+- The [Hawksyn website](https://hawksyn.com/) returned HTTP 200. Feature screenshots come from its [official Android listing](https://play.google.com/store/apps/details?id=com.hyumeans.hawksyn). Keep third-party marketing figures and estimated API ownership out of public copy.
