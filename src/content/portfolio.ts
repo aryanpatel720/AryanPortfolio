@@ -43,7 +43,6 @@ const inventory: readonly Listing[] = [
       "Provide admin dashboards in both the mobile app and web app, with access for multiple users and administrators.",
     ],
     website: "https://naturaloilmill.web.app/web",
-    admin: "https://naturaloilmill.web.app/",
   },
   {
     name: "KaryaSetu",
